@@ -1,5 +1,5 @@
 // Every fact on the site. Missing facts are left out here, so they stay hidden:
-// internship dates and location, CGPA, iCell teammates, a Vector number, chess link, "why does a civil engineer write software".
+// internship dates and location, CGPA, iCell teammates, a Vector number, "why does a civil engineer write software".
 
 export const name = "Krish Gautam";
 
@@ -99,16 +99,6 @@ const listedAs: Record<string, string> = {
 export const projectsUsing = (skill: string) =>
   projects.filter(({ tech }) => tech.includes(listedAs[skill] ?? skill));
 
-export const hobbies = {
-  heading: "After hours",
-  chess: { name: "Chess", line: "The quiet one." },
-  shooters: { name: "PUBG and Valorant", line: "Competitive, headset on. PUBG rank: Conqueror, season 18." },
-  favourites: [
-    { name: "Anime", line: "One more episode. My favourite series:", favourite: "One Piece" },
-    { name: "Story and hard PC games", line: "Good plots, difficult bosses. My favourite game:", favourite: "Red Dead Redemption 2" },
-  ],
-};
-
 export const questions = [
   { q: "What are you looking for?", a: "A software internship where I can work on real products." },
   {
@@ -125,4 +115,7 @@ export const questions = [
   },
 ];
 
-export const contact = { heading: "Let’s build something." };
+export const contact = {
+  heading: "Let’s build something.",
+  thanks: "Thank you for visiting, and for taking the time to look at my work.",
+};

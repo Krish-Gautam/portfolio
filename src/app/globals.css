@@ -86,21 +86,6 @@ button {
   text-wrap: balance;
 }
 
-@utility small-button {
-  min-height: 44px;
-  padding-inline: 16px;
-  border: 1px solid var(--color-line-strong);
-  border-radius: 8px;
-  transition: 150ms;
-  &:hover {
-    border-color: var(--color-muted);
-    background: var(--color-hover);
-  }
-  &:active {
-    background: var(--color-line);
-  }
-}
-
 /* Answers slide open where the browser supports it, and just open where it does not. */
 details {
   interpolate-size: allow-keywords;

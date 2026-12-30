@@ -51,7 +51,6 @@ const items: Item[] = [
     ["About", "about", "who education college degree"],
     ["Tech stack", "stack", "skills tools"],
     ["Projects", "projects", "work"],
-    ["Hobbies", "hobbies", "after hours chess anime games pubg valorant"],
     ["Questions and answers", "questions", "faq"],
     ["Contact", "contact", "email hire"],
   ].map(([title, id, text]) => ({ id: `to-${id}`, group: "Go to", icon: "section" as const, title, text, href: `#${id}` })),

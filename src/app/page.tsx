@@ -3,12 +3,11 @@ import { ButtonLink } from "@/components/Button";
 import { CommandMenu } from "@/components/CommandMenu";
 import { Contact } from "@/components/Contact";
 import { DotGrid } from "@/components/DotGrid";
-import { Hobbies } from "@/components/Hobbies";
 import { Projects } from "@/components/Projects";
 import { Questions } from "@/components/Questions";
 import { CommandBar, HeaderSearch } from "@/components/SearchButtons";
 import { Stack } from "@/components/Stack";
-import { intro, links, name } from "@/content";
+import { contact, intro, links, name } from "@/content";
 
 const navLink = "rounded-sm py-1.5 text-muted transition-colors hover:text-text active:text-muted max-sm:hidden";
 
@@ -54,10 +53,12 @@ export default function Home() {
         <About />
         <Stack />
         <Projects />
-        <Hobbies />
         <Questions />
         <Contact />
       </main>
+      <footer className="page">
+        <p className="border-t border-line py-12 text-[24px] leading-snug text-balance md:py-20 md:text-[34px]">{contact.thanks}</p>
+      </footer>
       <CommandMenu />
     </>
   );
