@@ -8,12 +8,15 @@ export const email = "krishprvt@gmail.com";
 export const links = {
   linkedin: "https://www.linkedin.com/in/krish-gautam-4662b7334/",
   github: "https://github.com/Krish-Gautam",
+  instagram: "https://www.instagram.com/k.rishh__",
   // Résumé: the PDF shows a phone number and roll number, so it waits for a clean version from Krish.
 };
 
 export const intro = {
+  greeting: "Hey, I’m",
   line: "Full-stack developer and civil engineering student at NIT Kurukshetra.",
   goal: "Looking for a software internship.",
+  quote: { text: "What I cannot create, I do not understand.", by: "Richard Feynman" },
   search: "Search my work, or ask a question",
 };
 
@@ -22,8 +25,8 @@ export const about = {
   body: "I’m a third-year student at NIT Kurukshetra and co-head of the tech team at our Innovation Cell. I build web apps, backends and AI features.",
   rows: [
     { what: "B.Tech in Civil Engineering", where: "NIT Kurukshetra", when: "2024 to 2028" },
-    { what: "Co-head of the tech team", where: "Innovation Cell, NIT Kurukshetra" },
-  ],
+    { what: "Co-head of the tech team", where: "Innovation Cell, NIT Kurukshetra", href: "#icell" },
+  ] as { what: string; where: string; when?: string; href?: string }[],
 };
 
 export type Project = {
@@ -116,6 +119,6 @@ export const questions = [
 ];
 
 export const contact = {
-  heading: "Let’s build something.",
+  heading: "Get in touch",
   thanks: "Thank you for visiting, and for taking the time to look at my work.",
 };

@@ -32,10 +32,18 @@ export function Stack() {
 
   const message = skill
     ? users.length
-      ? `${skill}: used in ${list.format(users.map((p) => p.name))}.`
+      ? <>{skill}: used in {list.formatToParts(users.map((p) => p.name)).map(({ type, value }, i) =>
+          type === "element" ? (
+            <a key={i} href={`#${users.find((p) => p.name === value)!.id}`} className="rounded-sm text-text underline decoration-line-strong underline-offset-4 hover:decoration-text">
+              {value}
+            </a>
+          ) : (
+            value
+          ),
+        )}.</>
       : `${skill}: part of what I build with, outside these three projects.`
     : project
-      ? `Highlighted: what ${project.name} is built with.`
+      ? <>Highlighted: what {project.name} is built with. <a href={`#${project.id}`} className="rounded-sm text-text underline decoration-line-strong underline-offset-4 hover:decoration-text">See the project</a></>
       : "Pick a skill to see where I used it, or a project to see what it is built with.";
 
   return (
@@ -68,17 +76,17 @@ export function Stack() {
 
       <dl style={project && ({ "--accent": project.color } as React.CSSProperties)}>
         {stack.groups.map((group) => (
-          <div key={group.name} className="grid gap-3 border-b border-line py-7 md:grid-cols-12 md:gap-8 md:py-9">
-            <dt className="text-lg text-muted md:col-span-3 md:pt-2">{group.name}</dt>
-            <dd className="-mx-2 flex flex-wrap gap-x-1 gap-y-1 md:col-span-9 md:gap-x-4">
+          <div key={group.name} className="grid gap-3 border-b border-line py-5 md:grid-cols-12 md:gap-8">
+            <dt className="text-muted md:col-span-3 md:pt-2">{group.name}</dt>
+            <dd className="flex flex-wrap gap-2 md:col-span-9">
               {group.items.map((item) => {
                 const lit = item === skill || (project && projectsUsing(item).includes(project));
                 return (
                   <button
                     key={item}
                     {...controls({ skill: item })}
-                    className={`min-h-11 rounded-sm px-2 text-[25px] leading-tight font-medium tracking-tight transition-colors active:bg-hover aria-pressed:bg-raised md:text-[38px] ${
-                      shown && !lit ? "text-dim" : project ? "text-(--accent)" : ""
+                    className={`min-h-11 rounded-md border px-4 font-medium transition-[color,background-color,border-color,translate] hover:-translate-y-0.5 hover:border-muted active:translate-y-0 active:bg-hover aria-pressed:bg-raised ${
+                      lit ? "border-(--accent) bg-raised" : `border-line-strong ${shown ? "text-dim" : ""}`
                     }`}
                   >
                     {item}

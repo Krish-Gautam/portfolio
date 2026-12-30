@@ -46,6 +46,7 @@ const items: Item[] = [
   { id: "copy", group: "Contact and links", icon: "copy", title: "Copy my email", text: "contact mail hire", hint: email, copy: email },
   { id: "github", group: "Contact and links", icon: "out", title: "GitHub", text: "code contact link", hint: "Open site", href: links.github },
   { id: "linkedin", group: "Contact and links", icon: "out", title: "LinkedIn", text: "contact link", hint: "Open site", href: links.linkedin },
+  { id: "instagram", group: "Contact and links", icon: "out", title: "Instagram", text: "contact social link", hint: "Open site", href: links.instagram },
   ...[
     ["Intro", "top", "home start"],
     ["About", "about", "who education college degree"],

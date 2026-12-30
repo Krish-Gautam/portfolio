@@ -19,6 +19,9 @@
   --color-text: #f4f5f7;
   --color-muted: #a3a9b5;
   --color-dim: #7c828f;
+  --color-orange: #ff6a1f;
+  --color-orange-bright: #ff8442;
+  --color-glow: #ffd0b0;
   --font-sans: var(--font-host), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
   --radius-sm: 6px;
@@ -29,7 +32,7 @@
 
 :root {
   color-scheme: dark;
-  --accent: #f4f5f7;
+  --accent: #ff6a1f;
 }
 
 html {
@@ -60,7 +63,7 @@ button {
 }
 
 ::selection {
-  background: var(--color-text);
+  background: var(--color-orange);
   color: var(--color-bg);
 }
 
@@ -79,11 +82,107 @@ button {
 }
 
 @utility heading {
-  font-size: clamp(46px, 7vw, 96px);
+  font-size: clamp(28px, 3.2vw, 42px);
   font-weight: 600;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
   text-wrap: balance;
+}
+
+/* Registered, so the browser can ease them. HeroPointer sets them. */
+@property --glow-x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 55%;
+}
+@property --glow-y {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 35%;
+}
+@property --lean {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.hero {
+  --accent: #fff;
+  transition: --glow-x 400ms ease-out, --glow-y 400ms ease-out, --lean 400ms ease-out;
+  --shade: linear-gradient(to top, rgb(18 5 8 / 0.94) 28%, transparent 62%);
+  background:
+    var(--shade),
+    linear-gradient(to bottom, rgb(42 10 16 / 0.6), transparent 130px),
+    radial-gradient(ellipse 72% 90% at var(--glow-x) var(--glow-y), #f4501e, #b93512 36%, #6a1a0c 68%, #2a0a10);
+}
+
+/* The real photo, file untouched: its soft edges and dark gradient are in the file. Nothing goes on top of it but text.
+   Below 1024px it sits in the flow above the text, so nothing can cover the face. */
+.hero-photo {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  max-width: none;
+  height: clamp(280px, 38svh, 440px);
+  margin: 0 auto -48px;
+  pointer-events: none;
+  filter: brightness(0.78); /* a light black tint, on the photo only */
+}
+
+@media (768px <= width < 1024px) {
+  .hero-photo {
+    margin-bottom: 0;
+  }
+}
+
+@media (width >= 1024px) {
+  .hero {
+    --shade: linear-gradient(to top, rgb(18 5 8 / 0.9), transparent 40%);
+  }
+  .hero-photo {
+    position: absolute;
+    bottom: 0;
+    left: 52%;
+    height: 88%;
+    margin: 0;
+    transform: translateX(calc(-50% + var(--lean)));
+  }
+}
+
+/* The header is clear over the hero and turns solid on scroll. Without support it stays solid. */
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    animation: header-solid linear both;
+    animation-timeline: scroll();
+    animation-range: 0 160px;
+  }
+}
+/* How far down the page you are. */
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--color-orange);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+@supports (animation-timeline: scroll()) {
+  .site-header::after {
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes header-solid {
+  from {
+    background: transparent;
+    border-color: transparent;
+  }
 }
 
 /* Answers slide open where the browser supports it, and just open where it does not. */

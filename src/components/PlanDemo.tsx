@@ -17,10 +17,10 @@ export function PlanDemo() {
     <div className="shrink-0 p-5 sm:px-8 sm:py-6">
       <div className="flex items-start justify-between gap-6">
         <div>
-          <h4 className="text-xl font-medium">One saved plan fits any deadline</h4>
+          <h4 className="text-lg font-medium">One saved plan fits any deadline</h4>
           <p className="mt-1 text-muted">Sample plan. Drag to change the deadline.</p>
         </div>
-        <output htmlFor="plan-days" className="shrink-0 text-right text-4xl leading-none font-medium tracking-tight tabular-nums sm:text-5xl">
+        <output htmlFor="plan-days" className="shrink-0 text-right text-3xl leading-none font-medium tracking-tight tabular-nums sm:text-4xl">
           {total}
           <span className="ml-2 text-base font-normal tracking-normal text-muted">days</span>
         </output>

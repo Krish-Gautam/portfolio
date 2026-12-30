@@ -8,6 +8,7 @@ import vectorShot from "@/assets/vector.png";
 import { projects, type Project } from "@/content";
 import { ButtonLink } from "./Button";
 import { CodeDemo } from "./CodeDemo";
+import { Icon } from "./Icon";
 import { PlanDemo } from "./PlanDemo";
 import { SiteDemo } from "./SiteDemo";
 
@@ -18,11 +19,19 @@ const sizes = "(min-width: 1440px) 752px, (min-width: 1024px) 54vw, 95vw";
 const accent = (p: Project) => ({ "--accent": p.color }) as React.CSSProperties;
 
 /** `matte` is the page's own background, for when a short window leaves room at the sides. */
-function Shot({ src, alt, matte }: { src: typeof vectorShot; alt: string; matte: string }) {
+function Shot({ id, src, alt, matte }: { id: Project["id"]; src: typeof vectorShot; alt: string; matte: string }) {
   return (
-    <div className={`relative aspect-[16/10] min-h-0 border-b border-line ${matte}`}>
-      <Image src={src} alt={alt} fill sizes={sizes} className="object-contain" />
-    </div>
+    <a
+      href={projects.find((p) => p.id === id)!.href}
+      target="_blank"
+      rel="noreferrer"
+      className={`group relative block aspect-[16/10] min-h-0 overflow-hidden border-b border-line -outline-offset-2 ${matte}`}
+    >
+      <Image src={src} alt={alt} fill sizes={sizes} className="object-contain transition-transform duration-300 ease-out group-hover:scale-[1.025]" />
+      <span className="absolute right-3 bottom-3 flex items-center gap-2 rounded-md bg-bg px-3 py-2 text-sm font-medium transition-colors group-hover:bg-(--accent) group-hover:text-bg">
+        Visit site <Icon name="out" />
+      </span>
+    </a>
   );
 }
 
@@ -30,6 +39,7 @@ const previews: Record<Project["id"], React.ReactNode> = {
   vector: (
     <>
       <Shot
+        id="vector"
         src={vectorShot}
         matte="bg-white"
         alt="The Vector home page: “Say the goal. See every day between here and there.” above a stepped path from day 1 to a flag."
@@ -39,7 +49,7 @@ const previews: Record<Project["id"], React.ReactNode> = {
   ),
   biscript: (
     <>
-      <Shot src={biscriptShot} matte="bg-black" alt="The BiScript home page: “Start learning code the fun way” above a desktop with a terminal window." />
+      <Shot id="biscript" src={biscriptShot} matte="bg-black" alt="The BiScript home page: “Start learning code the fun way” above a desktop with a terminal window." />
       <CodeDemo />
     </>
   ),
@@ -119,7 +129,7 @@ export function Projects() {
                       type="button"
                       aria-expanded={open}
                       onClick={() => scrollToProject(track.current!, i)}
-                      className={`flex w-full items-center gap-4 py-5 text-left text-[32px] leading-tight font-medium tracking-tight transition-colors hover:text-text active:text-(--accent) ${open ? "" : "text-muted"}`}
+                      className={`flex w-full items-center gap-4 py-5 text-left text-2xl leading-tight font-medium tracking-tight transition-colors hover:text-text active:text-(--accent) ${open ? "" : "text-muted"}`}
                     >
                       <span className={`size-3 rounded-[3px] transition-colors duration-250 ${open ? "bg-(--accent)" : "bg-line-strong"}`} />
                       {project.name}
@@ -152,7 +162,7 @@ export function Projects() {
                 }`}
               >
                 <div className="mb-8 border-t border-line-strong pt-6 stage:hidden">
-                  <h3 className="mb-4 flex items-center gap-3 text-[32px] leading-tight font-medium tracking-tight">
+                  <h3 className="mb-4 flex items-center gap-3 text-2xl leading-tight font-medium tracking-tight">
                     <span className="size-3 rounded-[3px] bg-(--accent)" />
                     {project.name}
                   </h3>

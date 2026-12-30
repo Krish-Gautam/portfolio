@@ -2,18 +2,18 @@
 
 import { motion } from "motion/react";
 import { useState } from "react";
-import { contact, email, links } from "@/content";
+import { contact, email, intro } from "@/content";
 import { copyText } from "@/lib/copy";
-import { ButtonLink } from "./Button";
 import { Icon } from "./Icon";
 
 export function Contact() {
   const [copy, setCopy] = useState<"done" | "failed">();
 
   return (
-    <section id="contact" className="page flex min-h-[calc(100svh-65px)] flex-col justify-end pt-24 pb-8 sm:pb-12">
-      <h2 className="-ml-[.04em] text-[clamp(60px,14.6vw,210px)] leading-[.9] font-semibold tracking-[-.03em]">{contact.heading}</h2>
-      <div className="mt-10 flex flex-col gap-3 md:mt-16 md:flex-row">
+    <section id="contact" className="page grid gap-8 pt-20 pb-16 md:pt-28 md:pb-24 lg:grid-cols-12 lg:items-center">
+      <h2 className="heading lg:col-span-6">{contact.heading}</h2>
+      <div className="lg:col-span-5 lg:col-start-8">
+        <p className="mb-4 text-muted">{intro.goal}</p>
         <motion.button
           type="button"
           onClick={async () => {
@@ -22,23 +22,19 @@ export function Contact() {
           }}
           whileTap={{ scale: 0.98 }}
           transition={{ type: "spring", stiffness: 700, damping: 30 }}
-          className="flex h-16 items-center md:flex-1 justify-between gap-4 rounded-lg bg-text px-5 text-lg font-medium text-bg transition-colors hover:bg-white active:bg-muted sm:px-6 md:h-[72px] md:text-2xl"
+          className="flex h-16 w-full items-center justify-between gap-4 rounded-lg bg-orange px-5 font-medium text-bg transition-colors hover:bg-orange-bright active:bg-glow sm:px-6"
         >
           <span>{email}</span>
-          <span className="flex items-center gap-2.5 text-base">
+          <span className="flex items-center gap-2.5 text-[15px]">
             <span>{copy === "done" ? "Copied" : "Copy email"}</span>
             <Icon name={copy === "done" ? "check" : "copy"} />
           </span>
         </motion.button>
-        <div className="grid grid-cols-2 gap-3 md:flex [&_a]:h-14 md:[&_a]:h-[72px] md:[&_a]:px-7">
-          <ButtonLink href={links.linkedin} icon="out" look="outline">LinkedIn</ButtonLink>
-          <ButtonLink href={links.github} icon="out" look="outline">GitHub</ButtonLink>
-        </div>
+        <p role="status" className="mt-3 min-h-6 text-[15px] text-muted">
+          {copy === "done" && "Email copied. Paste it wherever you write."}
+          {copy === "failed" && "Your browser blocked copying. Select the address above, or type it in."}
+        </p>
       </div>
-      <p role="status" className="mt-3 min-h-6 text-[15px] text-muted">
-        {copy === "done" && "Email copied. Paste it wherever you write."}
-        {copy === "failed" && "Your browser blocked copying. Select the address above, or type it in."}
-      </p>
     </section>
   );
 }

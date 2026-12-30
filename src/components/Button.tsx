@@ -4,9 +4,11 @@ import * as motion from "motion/react-client";
 import { Icon, type IconName } from "./Icon";
 
 const styles = {
-  solid: "bg-text text-bg hover:bg-white active:bg-muted",
-  outline: "border border-line-strong bg-bg hover:border-muted hover:bg-raised active:bg-hover",
-  accent: "border border-line-strong bg-bg hover:border-(--accent) hover:bg-raised active:bg-hover",
+  pill: "rounded-full bg-white pr-1.5 text-bg hover:bg-text active:bg-glow",
+  clear: "rounded-full border border-white/45 hover:border-white hover:bg-white/10 active:bg-white/20",
+  solid: "rounded-md bg-text text-bg hover:bg-white active:bg-muted",
+  outline: "rounded-md border border-line-strong bg-bg hover:border-muted hover:bg-raised active:bg-hover",
+  accent: "rounded-md border border-line-strong bg-bg hover:border-(--accent) hover:bg-raised active:bg-hover",
 };
 
 type Props = { href: string; icon: IconName; look: keyof typeof styles; children: React.ReactNode };
@@ -17,11 +19,17 @@ export function ButtonLink({ href, icon, look, children }: Props) {
       href={href}
       whileTap={{ scale: 0.97 }}
       transition={{ type: "spring", stiffness: 700, damping: 30 }}
-      className={`inline-flex h-12 items-center justify-center gap-2.5 rounded-md px-5 font-medium whitespace-nowrap transition-colors ${styles[look]}`}
+      className={`inline-flex h-12 items-center justify-center gap-2.5 px-5 font-medium whitespace-nowrap transition-colors ${styles[look]}`}
       {...(href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}
     >
       {children}
-      <Icon name={icon} className={look === "accent" ? "text-(--accent)" : ""} />
+      {look === "pill" ? (
+        <span className="grid size-9 place-items-center rounded-full bg-orange">
+          <Icon name={icon} />
+        </span>
+      ) : (
+        <Icon name={icon} className={look === "accent" ? "text-(--accent)" : ""} />
+      )}
     </motion.a>
   );
 }
