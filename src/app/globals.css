@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* The morning palette is the default, so the page works without JavaScript. The scene updates these. */
+:root {
+  --ink: #0d1a3c;
+  --fg: var(--ink);
+  --top: #2b98ee;
+  --bot: #b4e8f5;
+  --far: #7cc3de;
+  --mid: #43ab70;
+  --near: #23804f;
+  --soil: #175c3d;
+  --cloud: #fff;
+  --cloud2: #d3edf9;
+  --tint: #0b1445;
+  --ta: 0%;
+  --glow: 0;
+}
+
+@theme inline {
+  --font-display: var(--font-baloo);
+  --font-sans: var(--font-mukta);
+}
+
+/* Keeps a focused item clear of the header and the ground. */
+html {
+  scroll-padding: 96px 0 30vh;
+}
+
+body {
+  background: var(--bot);
+  font: 500 19px/1.55 var(--font-mukta), sans-serif;
+  overflow-x: clip;
+}
+
+/* Not on body: a fade there restyles the whole scene on every frame. */
+header,
+main {
+  color: var(--fg);
+  transition: color 0.35s;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* lvh, so a phone's sliding address bar does not move the horizon. */
+.scene {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scene svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  will-change: transform;
+}
+
+.sky {
+  z-index: 0;
+  background: linear-gradient(var(--top), var(--bot) 78%);
+}
+
+.front {
+  z-index: 2;
+}
+
+.header {
+  background: linear-gradient(var(--top) 68%, transparent);
+}
+
+@media (max-width: 859.98px) {
+  body {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
