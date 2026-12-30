@@ -14,7 +14,7 @@ export function PlanDemo() {
   const phases = fitPlan(planPhases, total);
 
   return (
-    <div className="p-5 sm:px-8 sm:py-6">
+    <div className="shrink-0 p-5 sm:px-8 sm:py-6">
       <div className="flex items-start justify-between gap-6">
         <div>
           <h4 className="text-xl font-medium">One saved plan fits any deadline</h4>

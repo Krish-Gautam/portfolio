@@ -37,4 +37,7 @@ test("links skills to the projects that use them", () => {
   assert.deepEqual(projectsUsing("MongoDB").map((p) => p.id), ["biscript", "icell"]);
   assert.deepEqual(projectsUsing("Vector search").map((p) => p.id), ["vector"]);
   assert.deepEqual(projectsUsing("C"), []);
+  // The projects section no longer shows tech, so every item has to be in the stack section.
+  const shown = stack.groups.flatMap((g) => g.items);
+  for (const item of projects.flatMap((p) => p.tech)) assert.ok(shown.includes(item), item);
 });

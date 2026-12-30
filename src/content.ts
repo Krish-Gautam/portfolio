@@ -33,6 +33,7 @@ export type Project = {
   href: string;
   cta: string;
   body: string[];
+  /** For the tech stack section and search. The projects section never lists it. */
   tech: string[];
 };
 
@@ -47,7 +48,7 @@ export const projects: Project[] = [
       "Turns one goal into a plan you can follow, with phases, daily tasks and a small group to do it with.",
       "Plans are stored as fractions, so one saved plan can stretch to fit any deadline without asking the AI again.",
     ],
-    tech: ["Next.js", "TypeScript", "Tailwind", "Motion", "Node.js", "Express", "Supabase", "pgvector", "OpenAI", "Groq"],
+    tech: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Motion", "Node.js", "Express", "Supabase", "pgvector", "OpenAI", "Groq"],
   },
   {
     id: "biscript",
@@ -59,7 +60,7 @@ export const projects: Project[] = [
       "A coding platform where you solve challenges and run C++, Java and Python in the browser.",
       "More than 70 people have used it.",
     ],
-    tech: ["Next.js", "Express", "MongoDB"],
+    tech: ["React", "Next.js", "Tailwind CSS", "Node.js", "Express", "MongoDB", "Piston"],
   },
   {
     id: "icell",
@@ -71,7 +72,7 @@ export const projects: Project[] = [
       "The official website of our Innovation Cell at NIT Kurukshetra, with events, a gallery, newsletters and accounts.",
       "A team project. I led the team, wrote most of the backend, and designed the home page and theme.",
     ],
-    tech: ["React", "TypeScript", "Tailwind", "Motion", "Node.js", "Express", "MongoDB"],
+    tech: ["React", "TypeScript", "Tailwind CSS", "Motion", "Node.js", "Express", "MongoDB"],
   },
 ];
 
@@ -82,9 +83,9 @@ export const stack = {
   heading: "What I build with",
   groups: [
     { name: "Languages", items: ["C++", "TypeScript", "JavaScript", "Python", "C"] },
-    { name: "Web", items: ["React", "Next.js", "Node.js", "Express"] },
-    { name: "Data", items: ["PostgreSQL", "Supabase", "MongoDB"] },
-    { name: "AI", items: ["LLM apps", "RAG", "Vector search"] },
+    { name: "Web", items: ["React", "Next.js", "Tailwind CSS", "Motion", "Node.js", "Express", "Piston"] },
+    { name: "Data", items: ["PostgreSQL", "Supabase", "pgvector", "MongoDB"] },
+    { name: "AI", items: ["LLM apps", "RAG", "Vector search", "OpenAI", "Groq"] },
   ],
 };
 
@@ -100,11 +101,11 @@ export const projectsUsing = (skill: string) =>
 
 export const hobbies = {
   heading: "After hours",
-  items: [
-    { name: "Chess", line: "The quiet one." },
-    { name: "PUBG and Valorant", line: "Competitive, headset on.", detail: "PUBG rank: Conqueror, season 18" },
-    { name: "Anime", line: "One more episode.", detail: "Favourite series: One Piece" },
-    { name: "Story and hard PC games", line: "Good plots, difficult bosses.", detail: "Favourite game: Red Dead Redemption 2" },
+  chess: { name: "Chess", line: "The quiet one." },
+  shooters: { name: "PUBG and Valorant", line: "Competitive, headset on. PUBG rank: Conqueror, season 18." },
+  favourites: [
+    { name: "Anime", line: "One more episode. My favourite series:", favourite: "One Piece" },
+    { name: "Story and hard PC games", line: "Good plots, difficult bosses. My favourite game:", favourite: "Red Dead Redemption 2" },
   ],
 };
 

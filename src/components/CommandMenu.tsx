@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { email, intro, links, projects, projectsUsing, questions, stack } from "@/content";
+import { copyText } from "@/lib/copy";
 import { search } from "@/lib/search";
 import { Icon, type IconName } from "./Icon";
 
@@ -32,21 +33,28 @@ const items: Item[] = [
     text: a,
     answer: a,
   })),
-  ...projects.map(({ id, name, color, body, tech, href }) => ({
+  ...projects.map(({ id, name, color, body, tech }) => ({
     id,
     group: "Projects",
-    icon: "out" as const,
+    icon: "section" as const,
     title: name,
     text: [...body, ...tech].join(" "),
     color,
-    // Only Vector has a place on the page so far.
-    ...(id === "vector" ? { href: "#vector", hint: "Go to project" } : { href, hint: "Open site" }),
+    href: `#${id}`,
+    hint: "Go to project",
   })),
   { id: "copy", group: "Contact and links", icon: "copy", title: "Copy my email", text: "contact mail hire", hint: email, copy: email },
   { id: "github", group: "Contact and links", icon: "out", title: "GitHub", text: "code contact link", hint: "Open site", href: links.github },
   { id: "linkedin", group: "Contact and links", icon: "out", title: "LinkedIn", text: "contact link", hint: "Open site", href: links.linkedin },
-  { id: "to-top", group: "Go to", icon: "section", title: "Intro", text: "top home start", href: "#top" },
-  { id: "to-projects", group: "Go to", icon: "section", title: "Projects", text: "work", href: "#projects" },
+  ...[
+    ["Intro", "top", "home start"],
+    ["About", "about", "who education college degree"],
+    ["Tech stack", "stack", "skills tools"],
+    ["Projects", "projects", "work"],
+    ["Hobbies", "hobbies", "after hours chess anime games pubg valorant"],
+    ["Questions and answers", "questions", "faq"],
+    ["Contact", "contact", "email hire"],
+  ].map(([title, id, text]) => ({ id: `to-${id}`, group: "Go to", icon: "section" as const, title, text, href: `#${id}` })),
   ...stack.groups.flatMap(({ name, items }) =>
     items.map((skill) => {
       const used = projectsUsing(skill).map((p) => p.name);
@@ -130,16 +138,15 @@ export function CommandMenu() {
   const run = async (item: Item) => {
     if (item.answer) return setChosen(answered === item.id ? null : item.id);
     if (item.copy) {
-      try {
-        await navigator.clipboard.writeText(item.copy);
-        setCopy("done");
-      } catch {
-        setCopy("failed");
-      }
+      setCopy(await copyText(item.copy));
       return;
     }
     dialog.current!.close();
-    if (item.href!.startsWith("#")) location.assign(item.href!);
+    if (item.href!.startsWith("#")) {
+      // Clearing the hash first makes choosing the same place twice work.
+      history.replaceState(null, "", location.pathname + location.search);
+      location.assign(item.href!);
+    }
     else window.open(item.href, "_blank", "noopener,noreferrer");
   };
 
