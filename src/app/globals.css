@@ -1,93 +1,144 @@
 @import "tailwindcss";
 
-/* The morning palette is the default, so the page works without JavaScript. The scene updates these. */
+@theme {
+  --color-*: initial;
+  --color-bg: #0c0d10;
+  --color-raised: #14161b;
+  --color-hover: #1b1e25;
+  --color-line: #262a32;
+  --color-line-strong: #4a505c;
+  --color-text: #f4f5f7;
+  --color-muted: #a3a9b5;
+  --font-sans: var(--font-host), system-ui, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --default-transition-duration: 150ms;
+}
+
 :root {
-  --ink: #0d1a3c;
-  --fg: var(--ink);
-  --top: #2b98ee;
-  --bot: #b4e8f5;
-  --far: #7cc3de;
-  --mid: #43ab70;
-  --near: #23804f;
-  --soil: #175c3d;
-  --cloud: #fff;
-  --cloud2: #d3edf9;
-  --tint: #0b1445;
-  --ta: 0%;
-  --glow: 0;
+  color-scheme: dark;
+  --accent: #f4f5f7;
 }
 
-@theme inline {
-  --font-display: var(--font-baloo);
-  --font-sans: var(--font-mukta);
-}
-
-/* Keeps a focused item clear of the header and the ground. */
 html {
-  scroll-padding: 96px 0 30vh;
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
 }
 
-body {
-  background: var(--bot);
-  font: 500 19px/1.55 var(--font-mukta), sans-serif;
-  overflow-x: clip;
-}
-
-/* Not on body: a fade there restyles the whole scene on every frame. */
-header,
-main {
-  color: var(--fg);
-  transition: color 0.35s;
-}
-
-:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 4px;
-  border-radius: 4px;
-}
-
-/* lvh, so a phone's sliding address bar does not move the horizon. */
-.scene {
-  position: fixed;
-  inset: 0 0 auto;
-  height: 100vh;
-  height: 100lvh;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.scene svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  will-change: transform;
-}
-
-.sky {
-  z-index: 0;
-  background: linear-gradient(var(--top), var(--bot) 78%);
-}
-
-.front {
-  z-index: 2;
-}
-
-.header {
-  background: linear-gradient(var(--top) 68%, transparent);
-}
-
-@media (max-width: 859.98px) {
-  body {
-    font-size: 18px;
+/* Stops the page shifting when the menu hides the scrollbar. Phones overlay theirs. */
+@media (width >= 640px) {
+  html {
+    scrollbar-gutter: stable;
   }
 }
 
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: 400 17px/1.55 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@utility page {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4.5vw, 64px);
+}
+
+dialog::backdrop {
+  background: rgb(5 6 8 / 0.72);
+}
+
+/* The plan slider. The handle is 28px wide, and the wrapper offsets it so its centre sits on the exact day. */
+.plan-range {
+  appearance: none;
+  height: 44px;
+  background: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.plan-range:active {
+  cursor: grabbing;
+}
+
+.plan-range:focus-visible {
+  outline: none;
+}
+
+.plan-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border: 8px solid var(--color-text);
+  border-radius: 50%;
+  background: var(--accent);
+  transition: border-width 150ms, outline-color 150ms;
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+}
+
+.plan-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border: 8px solid var(--color-text);
+  border-radius: 50%;
+  background: var(--accent);
+  transition: border-width 150ms, outline-color 150ms;
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+}
+
+.plan-range:hover::-webkit-slider-thumb {
+  border-width: 6px;
+}
+.plan-range:hover::-moz-range-thumb {
+  border-width: 6px;
+}
+.plan-range:active::-webkit-slider-thumb {
+  border-width: 3px;
+}
+.plan-range:active::-moz-range-thumb {
+  border-width: 3px;
+}
+.plan-range:focus-visible::-webkit-slider-thumb {
+  outline-color: var(--accent);
+}
+.plan-range:focus-visible::-moz-range-thumb {
+  outline-color: var(--accent);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
-  *::after {
+  *::after,
+  *::backdrop {
     animation: none !important;
     transition: none !important;
   }
