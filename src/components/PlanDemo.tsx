@@ -69,10 +69,9 @@ export function PlanDemo() {
               <span className="size-2.5 rounded-[2px]" style={{ background: shades[i] }} />
               Phase {i + 1}
             </span>
-            <span className="row-span-2 font-medium sm:mt-1.5 sm:block sm:text-lg">
+            <span className="font-medium sm:mt-1.5 sm:block sm:text-lg">
               Days {p.start} to {p.end}
             </span>
-            <span className="pl-5 text-sm text-muted sm:block sm:pl-0">Stored as {p.share}</span>
           </li>
         ))}
       </ol>

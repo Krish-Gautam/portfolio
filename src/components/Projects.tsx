@@ -1,5 +1,6 @@
 "use client";
 
+import { Exploded, Rebuild, Terminal } from "@lucasmarkes/hairline/react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -55,6 +56,14 @@ const previews: Record<Project["id"], React.ReactNode> = {
   ),
   icell: <SiteDemo href={projects.find((p) => p.id === "icell")!.href} sizes={sizes} />,
 };
+
+/** A goal that splits into tasks, a terminal, and a web page in layers. */
+const figures = { vector: Rebuild, biscript: Terminal, icell: Exploded };
+
+function ProjectFigure({ id, className }: { id: Project["id"]; className: string }) {
+  const Figure = figures[id];
+  return <Figure aria-hidden="true" className={className} />;
+}
 
 function Summary({ project }: { project: Project }) {
   return (
@@ -115,11 +124,11 @@ export function Projects() {
   }, []);
 
   return (
-    <section id="projects" className="page pt-20 pb-20 md:pt-28 md:pb-28">
+    <section id="projects" className="page py-8 md:py-12 stage:pb-4">
       <h2 className="heading">Projects</h2>
-      <div ref={track} className="mt-8 md:mt-10 stage:h-[calc(240svh-64px)]">
-        <div className="stage:sticky stage:top-16 stage:grid stage:h-[calc(100svh-64px)] stage:grid-cols-12 stage:gap-8 stage:py-4">
-          <div className="hidden stage:col-span-5 stage:block stage:pr-10">
+      <div ref={track} className="mt-6 stage:mt-2 stage:h-[calc(240svh-64px)]">
+        <div className="stage:sticky stage:top-16 stage:grid stage:h-[min(100svh-64px,850px)] stage:grid-cols-12 stage:gap-8 stage:py-4">
+          <div className="hidden stage:col-span-5 stage:flex stage:min-h-0 stage:flex-col stage:pr-10">
             {projects.map((project, i) => {
               const open = i === active;
               return (
@@ -148,9 +157,20 @@ export function Projects() {
                 </div>
               );
             })}
+            {/* Only when the window is tall enough to leave room under the list. */}
+            <motion.div
+              key={active}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.35 }}
+              style={accent(projects[active])}
+              className="hidden min-h-0 flex-1 items-end justify-center [@media(height>=840px)]:flex"
+            >
+              <ProjectFigure id={projects[active].id} className="h-full max-h-[360px]" />
+            </motion.div>
           </div>
 
-          <div className="relative grid gap-20 stage:col-span-7 stage:block">
+          <div className="relative grid gap-12 stage:col-span-7 stage:block">
             {projects.map((project, i) => (
               <article
                 key={project.id}
@@ -166,6 +186,7 @@ export function Projects() {
                     <span className="size-3 rounded-[3px] bg-(--accent)" />
                     {project.name}
                   </h3>
+                  <ProjectFigure id={project.id} className="mx-auto -mt-8 -mb-6 w-full max-w-[420px]" />
                   <Summary project={project} />
                 </div>
                 <div className="flex min-h-0 flex-col overflow-hidden rounded-lg border border-line bg-raised">{previews[project.id]}</div>

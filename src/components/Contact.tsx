@@ -1,5 +1,6 @@
 "use client";
 
+import { Dish } from "@lucasmarkes/hairline/react";
 import { motion } from "motion/react";
 import { useState } from "react";
 import { contact, email, intro } from "@/content";
@@ -10,10 +11,11 @@ export function Contact() {
   const [copy, setCopy] = useState<"done" | "failed">();
 
   return (
-    <section id="contact" className="page grid gap-8 pt-20 pb-16 md:pt-28 md:pb-24 lg:grid-cols-12 lg:items-center">
-      <h2 className="heading lg:col-span-6">{contact.heading}</h2>
+    <section id="contact" className="page grid gap-4 py-8 md:py-12 lg:grid-cols-12 lg:items-center">
+      <Dish aria-hidden="true" className="order-last mx-auto -my-8 w-full max-w-[460px] lg:-my-14 lg:order-none lg:col-span-6" />
       <div className="lg:col-span-5 lg:col-start-8">
-        <p className="mb-4 text-muted">{intro.goal}</p>
+        <h2 className="heading">{contact.heading}</h2>
+        <p className="mt-4 mb-6 text-muted">{intro.goal}</p>
         <motion.button
           type="button"
           onClick={async () => {

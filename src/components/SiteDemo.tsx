@@ -52,6 +52,23 @@ export function SiteDemo({ href, sizes }: { href: string; sizes: string }) {
       <p className="shrink-0 border-t border-line px-5 py-4 text-[15px] text-muted sm:px-8">
         <span className="text-text">A team project that I led.</span> These are real pages of the site.
       </p>
+      {/* The other pages fill the pinned frame, when it is tall enough. */}
+      <div className="hidden shrink-0 grid-cols-2 gap-4 border-t border-line p-4 stage:[@media(height>=840px)]:grid">
+        {pages.map(
+          (page, i) =>
+            i !== index && (
+              <button
+                key={page.name}
+                type="button"
+                aria-label={`Show the ${page.name} page`}
+                onClick={() => setIndex(i)}
+                className="relative aspect-[16/10] overflow-hidden rounded-sm border border-line-strong transition-colors hover:border-(--accent) active:border-text"
+              >
+                <Image src={page.image} alt="" fill sizes="360px" className="object-cover object-top" />
+              </button>
+            ),
+        )}
+      </div>
     </>
   );
 }

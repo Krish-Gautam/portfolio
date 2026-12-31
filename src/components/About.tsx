@@ -1,12 +1,13 @@
+import { Elevator } from "@lucasmarkes/hairline/react";
 import { about } from "@/content";
 
 export function About() {
   return (
-    <section id="about" className="page pt-24 pb-20 md:pt-36 md:pb-28">
-      <h2 className="heading">{about.heading}</h2>
-      <div className="mt-6 grid gap-10 md:mt-8 lg:grid-cols-12 lg:gap-8">
-        <p className="text-lg leading-relaxed text-pretty md:text-xl lg:col-span-6">{about.body}</p>
-        <dl className="self-start border-t border-line lg:col-span-5 lg:col-start-8">
+    <section id="about" className="page grid gap-6 py-8 md:py-12 lg:grid-cols-12 lg:items-center lg:gap-8">
+      <div className="lg:col-span-6">
+        <h2 className="heading">{about.heading}</h2>
+        <p className="mt-5 text-lg leading-relaxed text-pretty md:text-xl">{about.body}</p>
+        <dl className="mt-8 border-t border-line">
           {about.rows.map(({ what, where, when, href }) => (
             <div key={what} className="border-b border-line py-5">
               <dt className="font-medium">{what}</dt>
@@ -24,6 +25,7 @@ export function About() {
           ))}
         </dl>
       </div>
+      <Elevator aria-hidden="true" className="mx-auto -my-6 w-full max-w-[600px] lg:-my-14 lg:col-span-6" />
     </section>
   );
 }

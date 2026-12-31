@@ -16,16 +16,16 @@ export const intro = {
   greeting: "Hey, I’m",
   line: "Full-stack developer and civil engineering student at NIT Kurukshetra.",
   goal: "Looking for a software internship.",
-  quote: { text: "What I cannot create, I do not understand.", by: "Richard Feynman" },
+  quote: { text: "The best way to predict the future is to invent it.", by: "Alan Kay" },
   search: "Search my work, or ask a question",
 };
 
 export const about = {
   heading: "Engineer by degree, developer by choice",
-  body: "I’m a third-year student at NIT Kurukshetra and co-head of the tech team at our Innovation Cell. I build web apps, backends and AI features.",
+  body: "I’m a third-year student at NIT Kurukshetra and Head of the tech team at our Innovation Cell. I build web apps, backends and AI features.",
   rows: [
     { what: "B.Tech in Civil Engineering", where: "NIT Kurukshetra", when: "2024 to 2028" },
-    { what: "Co-head of the tech team", where: "Innovation Cell, NIT Kurukshetra", href: "#icell" },
+    { what: "Head of the tech team", where: "Innovation Cell, NIT Kurukshetra", href: "#icell" },
   ] as { what: string; where: string; when?: string; href?: string }[],
 };
 
